@@ -140,12 +140,12 @@
 <div class="dock" id="dock">
   <div class="dock-row">
     <div class="dock-group">
-      <button id="btnForceCtx" class="active" data-tip="Force-field mode: the cursor is a movable well of the selected type. Drag to stir, click to burst. (key: p toggles)">🌀 Force field</button>
-      <button id="btnPlanetCtx" class="planet" data-tip="Planet mode: left-click places the selected planet type, drag moves planets, right-click ON a planet destroys it. (key: p toggles)">🪐 Planets</button>
+      <button id="btnPlanetCtx" class="planet active" data-tip="Planet mode (DEFAULT): left-click places the selected planet type, drag moves planets, right-click ON a planet destroys it. (key: p toggles)">🪐 Planets</button>
+      <button id="btnForceCtx" data-tip="Mouse mode: the cursor is a movable well of the selected type. Drag to stir, click to burst. (key: p toggles)">🌀 Mouse mode</button>
     </div>
     <div class="dock-sep"></div>
-    <div class="dock-group" id="forceTypeRow"></div>
-    <div class="dock-group" id="planetTypeRow" style="display:none"></div>
+    <div class="dock-group" id="forceTypeRow" style="display:none"></div>
+    <div class="dock-group" id="planetTypeRow"></div>
   </div>
   <div class="dock-row">
     <div class="dock-group slider" id="forceSlider" data-tip="Strength of the cursor well for the selected force type. Negative values flip the polarity. Hold mouse = 2.2×.">
@@ -199,7 +199,7 @@
 
 <div class="stats fade" id="stats">FPS: -- · Particles: --</div>
 <div class="hint fade">
-  <kbd>drag</kbd> well · <kbd>click</kbd> burst · <kbd>p</kbd> planets mode · <kbd>1-7</kbd> type in active mode<br/>
+  <kbd>click</kbd> place planet · <kbd>drag</kbd> move planet · <kbd>p</kbd> mouse mode · <kbd>1-7</kbd> type in active mode<br/>
   <kbd>t</kbd> theme · <kbd>space</kbd> pause · <kbd>h</kbd> menu · <kbd>b</kbd> black hole · <kbd>c</kbd> lines<br/>
   <kbd>m</kbd> mic · <kbd>s</kbd> save · R-click a planet = destroy
 </div>
@@ -239,7 +239,7 @@
   const state = {
     count: 900, speed: 0.1, force: 0.5, pForce: 1, trail: 0.76,
     mode: 'attract', planetType: 'attract', paused: false,
-    lines: false, audio: false, autopilot: false, planetMode: false,
+    lines: false, audio: false, autopilot: false, planetMode: true,
   };
 
   let mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2, down: false };
@@ -643,7 +643,7 @@
       let ax = 0, ay = 0;
       let eaten = false;
 
-      // --- cursor well (force-field mode only) ---
+      // --- cursor well (mouse mode only) ---
       if (!state.planetMode) {
         const dx = fx - p.x, dy = fy - p.y;
         const dist = Math.hypot(dx, dy) + 0.001;
@@ -803,7 +803,7 @@
       }
     }
 
-    // cursor-well visuals (force-field mode)
+    // cursor-well visuals (mouse mode)
     if (!state.planetMode) {
       ctx.globalCompositeOperation = 'source-over';
       if (state.mode === 'blackhole') {
@@ -977,7 +977,7 @@
     state.planetType = t;
     for (const tt of TYPES) document.getElementById('pt_' + tt.id).classList.toggle('active', tt.id === t);
   }
-  function setContext(planetMode) {
+  function setContext(planetMode, silent) {
     state.planetMode = planetMode;
     document.getElementById('btnForceCtx').classList.toggle('active', !planetMode);
     document.getElementById('btnPlanetCtx').classList.toggle('active', planetMode);
@@ -985,9 +985,10 @@
     document.getElementById('planetTypeRow').style.display = planetMode ? '' : 'none';
     canvas.style.cursor = planetMode ? 'crosshair' : 'default';
     dragPlanet = null; placePending = null;
+    if (silent) return;
     toast(planetMode
       ? '🪐 Planet mode: click = place ' + TYPE[state.planetType].label + ' · drag = move · R-click ON a planet = destroy'
-      : '🌀 Force-field mode: drag to stir · click = burst · keys 1-7 pick the field type');
+      : '🌀 Mouse mode: drag to stir · click = burst · keys 1-7 pick the field type');
   }
 
   function setLines(on) {
@@ -1076,6 +1077,7 @@
   window.addEventListener('resize', resize);
   setMode('attract');
   setPlanetType('attract');
+  setContext(true, true);   // planet mode is the default context (silent: no toast at boot)
   resize();
   init();
   ctx.fillStyle = `rgb(${THEMES[theme].bg.join(',')})`;

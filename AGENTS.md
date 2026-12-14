@@ -48,14 +48,16 @@ The user enjoys flashy, playful visuals; iterate on cool-factor and physics feel
   Repel, Vortex, Black hole, **Pulsar** (radial `sin(t·0.004+phase)` push/pull), **Freeze** (velocity
   drag `-v·0.12·ff·pForce` inside `r·4`), **Ring** (shepherd, see tuning below).
 - **Bottom dock (v10, restacked v13)**: full-width fixed-height bar in THREE rows: (1) context toggle
-  [🌀 Force field | 🪐 Planets] + the matching type-button row (keys 1-7 badges as corner keycaps);
+  [🪐 Planets | 🌀 Mouse mode] — planet mode is the DEFAULT since v16 — + the matching type-button
+  row (keys 1-7 badges as corner keycaps);
   (2) ALL five sliders — Field force, **Planet gravity** (the `pForce` multiplier on every planet
   field incl. orbital velocities; always visible, was hidden in planet mode until v13), Particles,
   Speed, Trails; (3) utils + theme dots. Rows flex-wrap as a safety valve on narrow windows and the
   dock/canvas height adapts automatically. ☰ button (and `h`) hides the dock; **canvas/physics
   height excludes the dock** (`H = innerHeight - dockH`), so particles never enter the control area.
-- **Planet mode**: left-click places the selected type, drag moves, right-click ON a planet destroys.
-  Themes moved off the number keys → `t` cycles them.
+- **Planet mode (default since v16)**: left-click places the selected type, drag moves, right-click
+  ON a planet destroys. The old "Force field" mode was renamed **Mouse mode** in v16 (same cursor
+  well, same seven types). Themes moved off the number keys → `t` cycles them.
 - **Control hints (v9)**: every button, slider row, and theme dot carries a `data-tip` attribute;
   CSS `[data-tip]:hover::after` renders a tooltip to the right of the control. 21 hints total.
 - **Sliders (v9 semantics)**: Particles is a LIVE population control (raising spawns orbiting dust
@@ -63,7 +65,7 @@ The user enjoys flashy, playful visuals; iterate on cool-factor and physics feel
   persistence, not fade**: `fade = max((1 - trail)·0.5, 0.004)`, default 0.76 (matches old fade 0.12
   look) so higher = longer tails, matching the label.
 - **Keys**: space pause · h menu · 1–7 field/planet type in the ACTIVE mode · t theme cycle ·
-  b black hole · c lines · m mic · s save · p planets mode.
+  b black hole · c lines · m mic · s save · p toggle planet ↔ mouse mode.
 
 ## Physics tuning (current values — keep in sync with code)
 
@@ -211,3 +213,9 @@ repulsors give the exact vector sum (verified empirically in v8).
   PUBLIC the same day so GitHub Pages (free plan) can serve it; git identity is repo-local only
   and `core.sshCommand` points at Windows OpenSSH because the passphrase-protected key lives in
   the Windows ssh-agent, which Git's bundled MSYS ssh cannot reach.
+- 2026-12-14 v16: context toggle reordered + renamed — **🪐 Planets** is the first button AND the
+  default on load (was: force field first, mouse context default), and "Force field" was renamed
+  **Mouse mode** everywhere (button label, tooltip, toast, on-screen hints). `setContext()` gained
+  a `silent` flag so boot can sync the default context (cursor, rows) without firing a toast.
+  GitHub Pages verified LIVE 2026-12-13 at https://ludecan.github.io/gravitational_field/
+  (user made the repo public + enabled Pages from main/root).
