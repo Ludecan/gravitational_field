@@ -60,6 +60,8 @@ The user enjoys flashy, playful visuals; iterate on cool-factor and physics feel
   well, same seven types). Themes moved off the number keys → `t` cycles them.
 - **Control hints (v9)**: every button, slider row, and theme dot carries a `data-tip` attribute;
   CSS `[data-tip]:hover::after` renders a tooltip to the right of the control. 21 hints total.
+  The keyboard cheat-sheet lives INSIDE the dock as its own row (v17, 2 lines) — it used to be a
+  floating top-right overlay that ate screen space.
 - **Sliders (v9 semantics)**: Particles is a LIVE population control (raising spawns orbiting dust
   immediately, lowering trims the tail — not just a spawn cap). Speed/force unchanged. **Trails is
   persistence, not fade**: `fade = max((1 - trail)·0.5, 0.004)`, default 0.76 (matches old fade 0.12
@@ -219,3 +221,10 @@ repulsors give the exact vector sum (verified empirically in v8).
   a `silent` flag so boot can sync the default context (cursor, rows) without firing a toast.
   GitHub Pages verified LIVE 2026-12-13 at https://ludecan.github.io/gravitational_field/
   (user made the repo public + enabled Pages from main/root).
+- 2026-12-14 v17: rebrand pass — header "Nebula" → **Gravity Field** (also `<title>`), subtitle →
+  "Particle gravity field simulation" (single line, "built live in OpenCode" dropped); keyboard
+  cheat-sheet moved from the floating top-right `.hint` overlay INTO the dock as a fourth row
+  (2 lines; dock grows ~30px and `dockH()` feeds the new height to the canvas automatically);
+  autopilot button is now synced from `state.autopilot` EVERY FRAME (lockstep) — the user saw the
+  AUTOPILOT badge with the button off, which a direct `state.autopilot` write (tests/console)
+  can desync; per-frame toggle makes badge/button divergence impossible.
