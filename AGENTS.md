@@ -228,3 +228,6 @@ repulsors give the exact vector sum (verified empirically in v8).
   autopilot button is now synced from `state.autopilot` EVERY FRAME (lockstep) — the user saw the
   AUTOPILOT badge with the button off, which a direct `state.autopilot` write (tests/console)
   can desync; per-frame toggle makes badge/button divergence impossible.
+- 2026-12-14 v18: removed the AUTOPILOT pill beside the title (the button's active state is enough
+  feedback) — span, its `.badge` CSS, and all three JS references (step-loop toggle, setAuto hide,
+  lockstep comment) deleted together so nothing null-throws; the per-frame button lockstep stays.

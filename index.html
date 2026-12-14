@@ -36,13 +36,6 @@
     text-transform: uppercase;
   }
   .subtitle { font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .badge {
-    display: inline-block; font-size: 10px; letter-spacing: .12em; color: #05060a;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    padding: 2px 8px; border-radius: 20px; margin-left: 8px; vertical-align: middle;
-    opacity: 0; transition: opacity .4s ease; font-weight: 700;
-  }
-  .badge.show { opacity: 1; }
 
   /* ---------- bottom dock ---------- */
   .dock {
@@ -132,7 +125,7 @@
 
 <div class="hud fade">
   <div>
-    <div class="title">Gravity Field<span class="badge" id="autoBadge">AUTOPILOT</span></div>
+    <div class="title">Gravity Field</div>
     <div class="subtitle">Particle gravity field simulation</div>
   </div>
 </div>
@@ -614,8 +607,7 @@
     sampleAudio(now);
 
     const idle = state.autopilot && (now - lastInteraction > 3500);
-    document.getElementById('autoBadge').classList.toggle('show', idle);
-    // lockstep: derive the button from state every frame so badge and button can never diverge
+    // lockstep: derive the button from state every frame so it can never diverge
     document.getElementById('btnAuto').classList.toggle('active', state.autopilot);
     if (idle) {
       const t = now * 0.001;
@@ -999,7 +991,6 @@
   function setAuto(on) {
     state.autopilot = on;
     document.getElementById('btnAuto').classList.toggle('active', on);
-    if (!on) document.getElementById('autoBadge').classList.remove('show');
   }
   function toggleDock() {
     const hidden = document.body.classList.toggle('dockHidden');
