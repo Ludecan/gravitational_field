@@ -12,6 +12,8 @@ dependencies, no build step. Built collaboratively with the user in OpenCode, st
 The user enjoys flashy, playful visuals; iterate on cool-factor and physics feel.
 
 - **Repo:** `github.com/Ludecan/gravitational_field` (SSH remote, branch `main`)
+- **Visibility:** PUBLIC since 2026-12-13 — GitHub Pages on the free plan only serves public
+  repos, and the whole point of the demo link is shareability.
 - **Live (GitHub Pages):** https://ludecan.github.io/gravitational_field/
 - **Local home:** `C:\workspace\ludecan\gravitational_field` — moved here 2026-12-13 from the
   OneDrive "Proyecto predeterminado" folder. The app file was `nebula.html` until v15; renamed to
@@ -205,4 +207,7 @@ repulsors give the exact vector sum (verified empirically in v8).
   `git@github.com:Ludecan/gravitational_field.git`, branch `main`), deployed via GitHub Pages at
   https://ludecan.github.io/gravitational_field/ (URL also in README.md). `nebula.html` renamed to
   `index.html` so the Pages root serves the app; this file moved into the repo as AGENTS.md.
-  QUASAR (language app, `app-idiomas/`) stays in the old folder with its own notes.
+  QUASAR (language app, `app-idiomas/`) stays in the old folder with its own notes. Repo made
+  PUBLIC the same day so GitHub Pages (free plan) can serve it; git identity is repo-local only
+  and `core.sshCommand` points at Windows OpenSSH because the passphrase-protected key lives in
+  the Windows ssh-agent, which Git's bundled MSYS ssh cannot reach.
